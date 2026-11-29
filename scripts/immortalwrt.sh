@@ -97,7 +97,7 @@ git_sparse_clone master https://github.com/sirpdboy/luci-app-poweroffdevice luci
 #rm -rf package/helloworld/mihomo
 
 
-# 11. 调用 move_to_services.sh，并自动清理 Windows 换行符
+# 9. 调用 move_to_services.sh，并自动清理 Windows 换行符
 BUILD_PATH="$GITHUB_WORKSPACE/patch/move_to_services.sh"
 if [ -f "$BUILD_PATH" ]; then
   echo "🧹 正在自动清理 move_to_services.sh 的 Windows 换行符 (CRLF -> LF)..."
