@@ -2,6 +2,7 @@
 
 # 1. 修改默认 IP
 sed -i '/lan)/s/192\.168\.[0-9.]*/192.168.100.253/' package/base-files/files/bin/config_generate
+# ==============================================================================
 
 # 2.移除要替换的包
 rm -rf feeds/luci/themes/luci-theme-argon
@@ -18,6 +19,7 @@ rm -rf feeds/packages/net/honk
 rm -rf feeds/packages/lang/rust
 rm -rf feeds/packages/net/{xray-core,v2ray-geodata,sing-box,chinadns-ng,dns2socks,hysteria,ipt2socks,microsocks,naiveproxy,shadowsocks-libev,shadowsocks-rust,shadowsocksr-libev,simple-obfs,tcping,trojan-plus,tuic-client,v2ray-plugin,xray-plugin,geoview,shadow-tls}
 #rm -rf feeds/luci/applications/luci-app-netdata
+# ==============================================================================
 
 # 3. 调用 clone.sh，并自动清理 Windows 换行符
 BUILD_PATH="$GITHUB_WORKSPACE/patch/clone.sh"
@@ -31,13 +33,14 @@ if [ -f "$BUILD_PATH" ]; then
   echo "🚀 正在执行 clone.sh..."
   bash "$BUILD_PATH"
 fi
-###########################################
+# ==============================================================================
 
 # 4. 更新 golang 和 rust
 #git clone --depth=1 -b 27.x https://github.com/sbwml/packages_lang_golang feeds/packages/lang/golang
 git clone https://github.com/sbwml/packages_lang_rust feeds/packages/lang/rust
 #git_sparse_clone openwrt-25.12 https://github.com/openwrt/packages lang/rust
 #mv package/rust feeds/packages/lang/rust
+# ==============================================================================
 
 # 5. 主题与常规插件
 # 添加argon主题
@@ -84,16 +87,19 @@ git_sparse_clone master https://github.com/sirpdboy/luci-app-poweroffdevice luci
 # 添加rtp2httpd
 #git_sparse_clone https://github.com/stackia/rtp2httpd/tree/main/openwrt-support/luci-app-rtp2httpd
 #git_sparse_clone https://github.com/stackia/rtp2httpd/tree/main/openwrt-support/rtp2httpd
+# ==============================================================================
 
 # 6. 其他
 # 专门针对 advancedplus 的流氓逻辑进行清洗
 #if [ -f package/luci-app-advancedplus/root/etc/init.d/advancedplus ]; then
 #    sed -i '/zsh/d' package/luci-app-advancedplus/root/etc/init.d/advancedplus
 #fi
+# ==============================================================================
 
 # 7. 删除多余的插件
 #rm -rf package/all-proxy/mihomo
 #rm -rf package/helloworld/mihomo
+# ==============================================================================
 
 # 8. 调用 QiuSimons_honk.sh，并自动清理 Windows 换行符
 BUILD_PATH="$GITHUB_WORKSPACE/patch/QiuSimons_honk.sh"
@@ -107,7 +113,7 @@ if [ -f "$BUILD_PATH" ]; then
   echo "🚀 正在执行 QiuSimons_honk.sh..."
   bash "$BUILD_PATH"
 fi
-############################################################
+# ==============================================================================
 
 # 11. 调用 move_to_services.sh，并自动清理 Windows 换行符
 BUILD_PATH="$GITHUB_WORKSPACE/patch/move_to_services.sh"
@@ -121,4 +127,4 @@ if [ -f "$BUILD_PATH" ]; then
   echo "🚀 正在执行 move_to_services.sh..."
   bash "$BUILD_PATH"
 fi
-###########################################################################
+# ==============================================================================
